@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation"
 import Link from "next/link"
 import { 
   Folder, FolderOpen, Terminal, ChevronRight, ChevronDown, 
-  BookOpen, MessageSquare, Calculator, User, LogOut, Code2, GitCommit, X, FileCode
+  BookOpen, MessageSquare, Calculator, User, LogOut, Code2, GitCommit, X, FileCode, Dumbbell, LayoutDashboard, Activity, Target
 } from "lucide-react"
 import { supabase } from "@/lib/supabase"
 
@@ -28,7 +28,10 @@ const routes: NavRoute[] = [
   { name: "biblioteca.ts", path: "/dashboard/biblioteca", icon: BookOpen, folder: "workspace" },
   { name: "chat.ai", path: "/dashboard/chat", icon: MessageSquare, folder: "workspace" },
   { name: "calculadora.py", path: "/dashboard/calculadora", icon: Calculator, folder: "workspace" },
-  
+  { name: "treino-ativo.tsx", path: "/treino-ativo", icon: Dumbbell, folder: "workspace" },
+  { name: "evolucao.tsx", path: "/dashboard/evolucao", icon: Activity, folder: "workspace" },
+  { name: "quest-concurso.exe", path: "/dashboard/quest", icon: Target, folder: "workspace" },
+  { name: "treino-quest.exe", path: "/dashboard/treino-quest", icon: Dumbbell, folder: "workspace" },
   // ⚙️ PASTA SYSTEM
   { name: "changelog.md", path: "/dashboard/changelog", icon: Terminal, folder: "system" },
   { name: "perfil.config", path: "/dashboard/perfil", icon: User, folder: "system" },
@@ -75,11 +78,28 @@ export function AppShell({ children, title = "Editor", description }: AppShellPr
       {/* 📁 SIDEBAR / EXPLORER (ESTILO VS CODE) */}
       <aside className="w-72 bg-zinc-950 border-r border-white/10 flex flex-col justify-between select-none z-20">
         
-        <div className="p-4 border-b border-white/10 flex items-center gap-2.5">
-          <Code2 className="h-5 w-5 text-red-500 animate-pulse" />
-          <div className="overflow-hidden">
-            <h1 className="text-xs font-bold text-white tracking-wider truncate">HomeSweetHome.code</h1>
-            <p className="text-[10px] text-zinc-500 truncate">Workspace / Master Branch</p>
+        <div>
+          <div className="p-4 border-b border-white/10 flex items-center gap-2.5">
+            <Code2 className="h-5 w-5 text-red-500 animate-pulse" />
+            <div className="overflow-hidden">
+              <h1 className="text-xs font-bold text-white tracking-wider truncate">HomeSweetHome.code</h1>
+              <p className="text-[10px] text-zinc-500 truncate">Workspace / Master Branch</p>
+            </div>
+          </div>
+
+          {/* BOTÃO FIXO DO DASHBOARD NO TOPO DO EXPLORER */}
+          <div className="p-3 border-b border-white/5">
+            <button
+              onClick={() => handleNavigate("/dashboard")}
+              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-all cursor-pointer ${
+                pathname === "/dashboard"
+                  ? "bg-red-600/20 text-white border border-red-500/30 font-bold shadow-lg"
+                  : "bg-zinc-900/60 text-zinc-300 hover:bg-zinc-900 hover:text-white border border-white/5"
+              }`}
+            >
+              <LayoutDashboard className="h-4 w-4 text-red-500 shrink-0" />
+              <span className="tracking-wide">dashboard.code</span>
+            </button>
           </div>
         </div>
 
@@ -184,7 +204,7 @@ export function AppShell({ children, title = "Editor", description }: AppShellPr
         <header className="h-10 bg-black/80 border-b border-white/10 flex items-center px-4 gap-2 overflow-x-auto select-none">
           {openTabs.map((tabPath) => {
             const routeInfo = routes.find(r => r.path === tabPath)
-            const tabName = routeInfo ? routeInfo.name : title
+            const tabName = tabPath === "/dashboard" ? "dashboard.code" : (routeInfo ? routeInfo.name : title)
             const isActive = pathname === tabPath
 
             return (
